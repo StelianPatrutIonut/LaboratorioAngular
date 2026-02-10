@@ -1,0 +1,24 @@
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  .menu-title {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #999;
+    margin-bottom: 16px;
+    padding-left: 12px;
+  }
+
+  a {
+    justify-content: flex-start;
+    text-align: left;
+    background: transparent;
+
+    &.active {
+      background-color: #e8eaf6;
+      color: #3f51b5;
+    }
+  }
+}

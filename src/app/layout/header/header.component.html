@@ -1,0 +1,10 @@
+<mat-toolbar color="primary">
+  <span>Mi Super App Lemoncode</span>
+
+  <span class="spacer"></span>
+
+  @if (authService.isLogged()) {
+    <span class="user-info">Bienvenido, {{ authService.getUsername() }}</span>
+    <button mat-button (click)="handleLogout()">Salir</button>
+  }
+</mat-toolbar>

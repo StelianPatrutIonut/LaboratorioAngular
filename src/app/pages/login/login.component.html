@@ -1,0 +1,24 @@
+<div class="login-container">
+  <h2>Acceso a la plataforma</h2>
+
+  <form [formGroup]="loginForm" (ngSubmit)="handleLogin()">
+
+    <mat-form-field appearance="outline">
+      <mat-label>Email (Username)</mat-label>
+      <input matInput formControlName="username" placeholder="master@lemoncode.net">
+      <mat-error *ngIf="loginForm.get('username')?.hasError('required')">El email es obligatorio</mat-error>
+      <mat-error *ngIf="loginForm.get('username')?.hasError('email')">Formato de email inválido</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Contraseña</mat-label>
+      <input matInput type="password" formControlName="password">
+      <mat-error *ngIf="loginForm.get('password')?.hasError('required')">La contraseña es obligatoria</mat-error>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" type="submit" [disabled]="loginForm.invalid">
+      Entrar
+    </button>
+
+  </form>
+</div>
